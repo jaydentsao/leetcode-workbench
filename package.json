@@ -1,31 +1,279 @@
 {
   "name": "leetcode-workbench",
   "displayName": "LeetCode Workbench",
-  "description": "Fetch a LeetCode problem into a local workspace with starter code and runnable tests, and estimate the time complexity of your solution.",
-  "version": "0.1.1",
+  "description": "Fetch a LeetCode problem into a local workspace with starter code and runnable tests, keep a to-do list of problems to solve, and estimate the time complexity of your solution.",
+  "version": "0.2.0",
   "publisher": "jaydentsao",
   "license": "MIT",
-  "engines": { "vscode": "^1.85.0" },
-  "categories": ["Programming Languages", "Education", "Other"],
-  "keywords": ["leetcode", "complexity", "big-o", "competitive programming", "interview"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "leetcode",
+    "complexity",
+    "big-o",
+    "competitive programming",
+    "interview",
+    "todo"
+  ],
   "main": "./out/src/extension.js",
   "activationEvents": [
     "onLanguage:cpp",
-    "onLanguage:python"
+    "onLanguage:python",
+    "onView:leetcodeWorkbench.todo"
   ],
   "contributes": {
     "commands": [
-      { "command": "leetcodeWorkbench.openProblem", "title": "Open Problem…", "category": "LeetCode" },
-      { "command": "leetcodeWorkbench.runTests", "title": "Run Tests", "category": "LeetCode", "icon": "$(play)" },
-      { "command": "leetcodeWorkbench.analyzeComplexity", "title": "Analyze Time Complexity", "category": "LeetCode", "icon": "$(pulse)" },
-      { "command": "leetcodeWorkbench.showDescription", "title": "Show Problem Description", "category": "LeetCode" },
-      { "command": "leetcodeWorkbench.setSessionCookie", "title": "Set Session Cookie (for Premium problems)", "category": "LeetCode" },
-      { "command": "leetcodeWorkbench.clearSessionCookie", "title": "Clear Session Cookie", "category": "LeetCode" }
+      {
+        "command": "leetcodeWorkbench.openProblem",
+        "title": "Open Problem…",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.runTests",
+        "title": "Run Tests",
+        "category": "LeetCode",
+        "icon": "$(play)"
+      },
+      {
+        "command": "leetcodeWorkbench.analyzeComplexity",
+        "title": "Analyze Time Complexity",
+        "category": "LeetCode",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "leetcodeWorkbench.showDescription",
+        "title": "Show Problem Description",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.setSessionCookie",
+        "title": "Set Session Cookie (for Premium problems)",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.clearSessionCookie",
+        "title": "Clear Session Cookie",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.add",
+        "title": "Add Problem to To-Do List…",
+        "category": "LeetCode",
+        "icon": "$(add)"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.addCurrent",
+        "title": "Add Current Problem to To-Do List",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.openNext",
+        "title": "Open Next To-Do Problem",
+        "category": "LeetCode",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.open",
+        "title": "Open Problem",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.openOnLeetCode",
+        "title": "Open on LeetCode",
+        "category": "LeetCode",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.markSolved",
+        "title": "Mark Solved",
+        "category": "LeetCode",
+        "icon": "$(check)"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.markAttempted",
+        "title": "Mark Attempted",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.markTodo",
+        "title": "Mark To Do",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.moveUp",
+        "title": "Move Up",
+        "category": "LeetCode",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.moveDown",
+        "title": "Move Down",
+        "category": "LeetCode",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.moveToTop",
+        "title": "Move to Top",
+        "category": "LeetCode"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.remove",
+        "title": "Remove from To-Do List",
+        "category": "LeetCode",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.editFile",
+        "title": "Edit To-Do List File",
+        "category": "LeetCode",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "leetcodeWorkbench.todo.refresh",
+        "title": "Reload To-Do List",
+        "category": "LeetCode",
+        "icon": "$(refresh)"
+      }
     ],
     "menus": {
       "editor/title": [
-        { "command": "leetcodeWorkbench.runTests", "when": "resourceFilename =~ /^solution\\.(cpp|py)$/", "group": "navigation" },
-        { "command": "leetcodeWorkbench.analyzeComplexity", "when": "editorLangId == cpp || editorLangId == python", "group": "navigation" }
+        {
+          "command": "leetcodeWorkbench.runTests",
+          "when": "resourceFilename =~ /^solution\\.(cpp|py)$/",
+          "group": "navigation"
+        },
+        {
+          "command": "leetcodeWorkbench.analyzeComplexity",
+          "when": "editorLangId == cpp || editorLangId == python",
+          "group": "navigation"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "leetcodeWorkbench.todo.add",
+          "when": "view == leetcodeWorkbench.todo",
+          "group": "navigation@1"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.openNext",
+          "when": "view == leetcodeWorkbench.todo",
+          "group": "navigation@2"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.editFile",
+          "when": "view == leetcodeWorkbench.todo",
+          "group": "1_file@1"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.refresh",
+          "when": "view == leetcodeWorkbench.todo",
+          "group": "1_file@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "leetcodeWorkbench.todo.markSolved",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-(todo|attempted)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.remove",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-/",
+          "group": "inline@2"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.open",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-/",
+          "group": "1_open@1"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.openOnLeetCode",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-/",
+          "group": "1_open@2"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.markTodo",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-(attempted|solved)$/",
+          "group": "2_status@1"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.markAttempted",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-(todo|solved)$/",
+          "group": "2_status@2"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.markSolved",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-(todo|attempted)$/",
+          "group": "2_status@3"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.moveToTop",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-(todo|attempted)$/",
+          "group": "3_order@1"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.moveUp",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-(todo|attempted)$/",
+          "group": "3_order@2"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.moveDown",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-(todo|attempted)$/",
+          "group": "3_order@3"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.remove",
+          "when": "view == leetcodeWorkbench.todo && viewItem =~ /^problem-/",
+          "group": "4_remove@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "leetcodeWorkbench.todo.open",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.openOnLeetCode",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.markSolved",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.markAttempted",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.markTodo",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.moveUp",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.moveDown",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.moveToTop",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.remove",
+          "when": "false"
+        },
+        {
+          "command": "leetcodeWorkbench.todo.addCurrent",
+          "when": "resourceFilename =~ /^solution\\./"
+        }
       ]
     },
     "configuration": {
@@ -33,7 +281,10 @@
       "properties": {
         "leetcodeWorkbench.defaultLanguage": {
           "type": "string",
-          "enum": ["cpp", "python3"],
+          "enum": [
+            "cpp",
+            "python3"
+          ],
           "default": "cpp",
           "description": "Language used for new problems. Other LeetCode languages can still be picked when opening a problem, but only C++ and Python get a local test runner and complexity analysis."
         },
@@ -59,8 +310,14 @@
         },
         "leetcodeWorkbench.cpp.flags": {
           "type": "array",
-          "items": { "type": "string" },
-          "default": ["-std=c++17", "-O2", "-Wall"],
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "-std=c++17",
+            "-O2",
+            "-Wall"
+          ],
           "description": "Extra flags passed to the C++ compiler."
         },
         "leetcodeWorkbench.python.command": {
@@ -84,7 +341,32 @@
           "description": "Show the estimated cost of each loop and costly call at the end of its line."
         }
       }
-    }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "leetcodeWorkbench",
+          "title": "LeetCode",
+          "icon": "media/todo.svg"
+        }
+      ]
+    },
+    "views": {
+      "leetcodeWorkbench": [
+        {
+          "id": "leetcodeWorkbench.todo",
+          "name": "To-Do",
+          "icon": "media/todo.svg",
+          "contextualTitle": "LeetCode To-Do"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "leetcodeWorkbench.todo",
+        "contents": "Keep a list of LeetCode problems you plan to solve. Open one with a click; it is marked solved when all its local tests pass.\n[Add Problem](command:leetcodeWorkbench.todo.add)\nYou can paste several URLs, numbers or slugs at once, separated by commas. The list is saved as leetcode-todo.json in your problems folder."
+      }
+    ]
   },
   "scripts": {
     "compile": "tsc -p .",

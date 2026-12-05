@@ -15,6 +15,12 @@ A VS Code extension that sets up a local workspace for a LeetCode problem and es
 
 **Run tests.** Click **▶ Run tests** above the solution (or the ▶ button in the editor title bar). C++ is compiled with `g++` (configurable) and Python runs with `python3`. Results, timings and anything your code printed show in the **LeetCode** output panel. Supported: normal function problems, design problems (`LRUCache`-style), `ListNode`, `TreeNode`, arrays, nested arrays, strings, chars, booleans, doubles, and in-place (`void`) problems.
 
+**To-do list.** Click the **LeetCode** icon in the activity bar for a list of problems you plan to solve. Add problems with **+** (or **LeetCode: Add Problem to To-Do List…**) by URL, number, slug or title; paste several at once separated by commas. Click a problem to open it: if its folder already exists your solution opens, otherwise it is fetched like **Open Problem**.
+
+- ○ to do, ● attempted (opened, or tests run without all passing), ✔ solved. A problem is marked **solved automatically when all its local tests pass**, and solved ones move into a collapsed **Solved** group. You can also set the status by hand from the right-click menu.
+- Reorder with right-click → **Move Up / Move Down / Move to Top**. The toolbar's → button opens the next problem on the list.
+- The list is saved as `leetcode-todo.json` in your problems folder, so it can be committed with your solutions or edited by hand (toolbar `…` → **Edit To-Do List File**).
+
 **Time complexity.** In any C++ or Python file (not only LeetCode folders):
 
 - a CodeLens above each function: `⏱ O(n log n) time (estimate)`; click it for a line-by-line breakdown,
@@ -80,7 +86,7 @@ The extension does not submit solutions to LeetCode.
 ```sh
 npm install
 npm test            # compile + unit tests (complexity cases and C++/Python runners)
-npm run package     # builds leetcode-workbench-0.1.0.vsix
+npm run package     # builds leetcode-workbench-<version>.vsix
 ```
 
-Press F5 in VS Code to launch an Extension Development Host. Install the packaged extension with **Extensions: Install from VSIX…** or `code --install-extension leetcode-workbench-0.1.0.vsix`.
+Press F5 in VS Code to launch an Extension Development Host. Install the packaged extension with **Extensions: Install from VSIX…** or `code --install-extension leetcode-workbench-0.2.0.vsix`.
