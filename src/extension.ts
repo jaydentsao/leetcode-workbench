@@ -7,11 +7,13 @@ import { Lang } from './complexity/ir';
 import { isLocked, LeetCodeClient, LeetCodeError, parseProblemRef } from './leetcode';
 import { findProblemDir, formatReport, loadInfo, runTests } from './runner';
 import { buildProblem, LANGS } from './workspace';
+import { TodoService } from './todoView';
 
 const SECRET_SESSION = 'leetcodeWorkbench.session';
 const SECRET_CSRF = 'leetcodeWorkbench.csrf';
 
 let output: vscode.OutputChannel;
+let todo: TodoService | undefined;
 
 function cfg() {
   return vscode.workspace.getConfiguration('leetcodeWorkbench');
@@ -20,6 +22,20 @@ function cfg() {
 export function activate(context: vscode.ExtensionContext) {
   output = vscode.window.createOutputChannel('LeetCode');
   context.subscriptions.push(output);
+
+  todo = new TodoService({
+    root: problemsRoot,
+    log: (line) => output.appendLine(line),
+    openProblem: (slug) => openProblem(context, slug),
+    fetchDetails: async (raw) => {
+      const ref = parseProblemRef(raw);
+      if (!ref) throw new Error('not a LeetCode problem');
+      const api = await client(context);
+      const q = await api.getQuestion(await api.resolveSlug(ref));
+      return { slug: q.titleSlug, id: q.questionFrontendId, title: q.title, difficulty: q.difficulty };
+    },
+  });
+  context.subscriptions.push(todo, ...todo.register());
 
   const analysis = new ComplexityService();
   context.subscriptions.push(analysis);
@@ -145,6 +161,7 @@ async function openProblem(context: vscode.ExtensionContext, arg?: string) {
       fs.writeFileSync(p, content);
     }
 
+    todo?.problemOpened({ slug: q.titleSlug, id: q.questionFrontendId, title: q.title, difficulty: q.difficulty });
     const doc = await vscode.workspace.openTextDocument(solutionPath);
     await vscode.window.showTextDocument(doc, { viewColumn: vscode.ViewColumn.One });
     await vscode.commands.executeCommand('markdown.showPreviewToSide', vscode.Uri.file(path.join(dir, 'README.md')));
@@ -214,9 +231,11 @@ async function runTestsCommand(uri?: vscode.Uri) {
     output.appendLine(formatReport(report));
     const graded = report.outcomes.filter((o) => o.status === 'pass' || o.status === 'fail');
     const passed = graded.filter((o) => o.status === 'pass').length;
+    const allPassed = !report.compileError && !report.runtimeError && graded.length > 0 && passed === graded.length;
+    const note = todo?.testsRan(report.info.slug, allPassed);
     if (report.compileError) vscode.window.showErrorMessage('Compile error. See the LeetCode output panel.');
     else if (report.runtimeError) vscode.window.showErrorMessage('Runtime error. See the LeetCode output panel.');
-    else if (graded.length && passed === graded.length) vscode.window.setStatusBarMessage(`$(check) ${passed}/${graded.length} tests passed`, 8000);
+    else if (allPassed) vscode.window.setStatusBarMessage(`$(check) ${passed}/${graded.length} tests passed${note ? `. ${note}` : ''}`, 8000);
     else if (graded.length) vscode.window.setStatusBarMessage(`$(error) ${passed}/${graded.length} tests passed`, 8000);
   } catch (e) {
     output.appendLine((e as Error).message);
