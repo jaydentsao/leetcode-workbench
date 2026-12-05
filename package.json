@@ -1,0 +1,101 @@
+{
+  "name": "leetcode-workbench",
+  "displayName": "LeetCode Workbench",
+  "description": "Fetch a LeetCode problem into a local workspace with starter code and runnable tests, and estimate the time complexity of your solution.",
+  "version": "0.1.1",
+  "publisher": "jaydentsao",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages", "Education", "Other"],
+  "keywords": ["leetcode", "complexity", "big-o", "competitive programming", "interview"],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onLanguage:python"
+  ],
+  "contributes": {
+    "commands": [
+      { "command": "leetcodeWorkbench.openProblem", "title": "Open Problem…", "category": "LeetCode" },
+      { "command": "leetcodeWorkbench.runTests", "title": "Run Tests", "category": "LeetCode", "icon": "$(play)" },
+      { "command": "leetcodeWorkbench.analyzeComplexity", "title": "Analyze Time Complexity", "category": "LeetCode", "icon": "$(pulse)" },
+      { "command": "leetcodeWorkbench.showDescription", "title": "Show Problem Description", "category": "LeetCode" },
+      { "command": "leetcodeWorkbench.setSessionCookie", "title": "Set Session Cookie (for Premium problems)", "category": "LeetCode" },
+      { "command": "leetcodeWorkbench.clearSessionCookie", "title": "Clear Session Cookie", "category": "LeetCode" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "leetcodeWorkbench.runTests", "when": "resourceFilename =~ /^solution\\.(cpp|py)$/", "group": "navigation" },
+        { "command": "leetcodeWorkbench.analyzeComplexity", "when": "editorLangId == cpp || editorLangId == python", "group": "navigation" }
+      ]
+    },
+    "configuration": {
+      "title": "LeetCode Workbench",
+      "properties": {
+        "leetcodeWorkbench.defaultLanguage": {
+          "type": "string",
+          "enum": ["cpp", "python3"],
+          "default": "cpp",
+          "description": "Language used for new problems. Other LeetCode languages can still be picked when opening a problem, but only C++ and Python get a local test runner and complexity analysis."
+        },
+        "leetcodeWorkbench.askLanguageEachTime": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ask which language to use every time you open a problem."
+        },
+        "leetcodeWorkbench.workspaceFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Folder where problem folders are created. Empty means the first open workspace folder, or ~/leetcode if none is open."
+        },
+        "leetcodeWorkbench.site": {
+          "type": "string",
+          "default": "https://leetcode.com",
+          "description": "Base URL of the LeetCode site to fetch from."
+        },
+        "leetcodeWorkbench.cpp.compiler": {
+          "type": "string",
+          "default": "g++",
+          "description": "C++ compiler used by Run Tests (g++ or clang++)."
+        },
+        "leetcodeWorkbench.cpp.flags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["-std=c++17", "-O2", "-Wall"],
+          "description": "Extra flags passed to the C++ compiler."
+        },
+        "leetcodeWorkbench.python.command": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python interpreter used by Run Tests."
+        },
+        "leetcodeWorkbench.runTimeoutSeconds": {
+          "type": "number",
+          "default": 10,
+          "description": "Kill a test run after this many seconds."
+        },
+        "leetcodeWorkbench.complexity.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the estimated time complexity above each function in C++ and Python files."
+        },
+        "leetcodeWorkbench.complexity.inlineHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the estimated cost of each loop and costly call at the end of its line."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}
